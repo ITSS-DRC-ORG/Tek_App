@@ -641,9 +641,12 @@ class _CashierSalesState extends State<CashierSales> {
                   clientName: clientName,
                   depotName: depotName,
                   subtotal: subtotal,
+                  montantPaye: montantPaye,        // ← AJOUT
+                  montantRestant: montantRestant,  // ← AJOUT
                   remise: remise,
                   total: total,
                   numeroFacture: numeroFacture,
+
                 );
                 _showSnackBar('Reçu transmis à l\'imprimante', const Color(0xFF107C41));
               } catch (e) {

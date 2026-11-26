@@ -467,6 +467,8 @@ class _CashierNewSaleState extends State<CashierNewSale>
                   depotName: depotName,
                   subtotal: subtotal,
                   remise: remise,
+                  montantPaye: montantPaye,        // ← AJOUT
+                  montantRestant: resteAPayer, // ← AJOUT
                   total: total,
                   numeroFacture: numeroFacture,
                 );

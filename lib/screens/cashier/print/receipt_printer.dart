@@ -528,6 +528,43 @@ class ReceiptPrinter {
                     regularStyle, boldStyle),
 
               pw.SizedBox(height: 4),
+
+              // ===== BLOC CRÉDIT MIS EN AVANT (AVANT LE NET À PAYER) — NOIR & BLANC =====
+              if (aCredit) ...[
+                pw.Container(
+                  padding: const pw.EdgeInsets.symmetric(
+                      horizontal: 6, vertical: 5),
+                  decoration: pw.BoxDecoration(
+                    border: pw.Border.all(color: PdfColors.black, width: 1.0),
+                  ),
+                  child: pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+                    children: [
+                      _row(
+                        'Montant paye',
+                        '${montantPaye.toStringAsFixed(2)} \$',
+                        regularStyle,
+                        boldStyle,
+                      ),
+                      if (montantRestant > 0) ...[
+                        pw.Divider(thickness: 0.5),
+                        _row(
+                          'Reste a payer',
+                          '${montantRestant.toStringAsFixed(2)} \$',
+                          regularStyle,
+                          pw.TextStyle(
+                            font: fontBold,
+                            fontSize: 9.5,
+                            fontWeight: pw.FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                pw.SizedBox(height: 5),
+              ],
+
               // CADRE NET À PAYER
               pw.Container(
                 padding:
